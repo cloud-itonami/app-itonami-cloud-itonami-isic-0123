@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0123
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.citrusorchardoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0123")
+  (:iri-base "https://itonami.cloud/ns/citrus-orchard-operations#")
+
+  (class :citrus-orchard-operations/OrchardBlock
+    (:extends [:kotoba/Resource])
+    (:implements [:citrus-orchard-operations/DomainGovernedArtifact])
+    (:primary-key :citrus-orchard-operations/blockId)
+    (:required [:citrus-orchard-operations/blockId :citrus-orchard-operations/blockName :citrus-orchard-operations/areaHectares :citrus-orchard-operations/treeCount :citrus-orchard-operations/soilType :citrus-orchard-operations/lastSurveyedAt])
+    (:invariant "Every OrchardBlock must be registered in the registry before any FieldOperation can be scheduled against it; unregistered blocks are rejecte")
+    (:meaning "governor"))
+
+  (class :citrus-orchard-operations/FieldOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:citrus-orchard-operations/DomainGovernedArtifact])
+    (:primary-key :citrus-orchard-operations/operationId)
+    (:required [:citrus-orchard-operations/operationId :citrus-orchard-operations/operationType :citrus-orchard-operations/scheduledDate :citrus-orchard-operations/completedDate :citrus-orchard-operations/governorDecision :citrus-orchard-operations/costEstimate :citrus-orchard-operations/isActive :citrus-orchard-operations/blockId])
+    (:invariant "A FieldOperation cannot transition to completed status unless it has passed through the phase-gate with a governorDecision of 'commit'; oper")
+    (:meaning "governor"))
+
+  (class :citrus-orchard-operations/SupplyProcurement
+    (:extends [:kotoba/Resource])
+    (:implements [:citrus-orchard-operations/DomainGovernedArtifact])
+    (:primary-key :citrus-orchard-operations/procurementId)
+    (:required [:citrus-orchard-operations/procurementId :citrus-orchard-operations/itemDescription :citrus-orchard-operations/quantity :citrus-orchard-operations/unitCost :citrus-orchard-operations/supplierName :citrus-orchard-operations/orderedAt :citrus-orchard-operations/isApproved :citrus-orchard-operations/operationId])
+    (:invariant "Any SupplyProcurement with a total cost (quantity × unitCost) exceeding the configured cost threshold must be escalated to human review befo")
+    (:meaning "governor"))
+
+  (class :citrus-orchard-operations/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:citrus-orchard-operations/DomainGovernedArtifact])
+    (:primary-key :citrus-orchard-operations/decisionId)
+    (:required [:citrus-orchard-operations/decisionId :citrus-orchard-operations/decisionOutcome :citrus-orchard-operations/rationale :citrus-orchard-operations/decidedAt :citrus-orchard-operations/requiresHumanReview :citrus-orchard-operations/confidenceScore :citrus-orchard-operations/operationId])
+    (:invariant "AuditLedgerEntry records are append-only; once written, no field may be modified or deleted, ensuring full transparency of all orchard opera")
+    (:meaning "governor"))
+
+  (class :citrus-orchard-operations/CitrusTree
+    (:extends [:kotoba/Resource])
+    (:implements [:citrus-orchard-operations/DomainGovernedArtifact])
+    (:primary-key :citrus-orchard-operations/treeId)
+    (:required [:citrus-orchard-operations/treeId :citrus-orchard-operations/variety :citrus-orchard-operations/plantingYear :citrus-orchard-operations/healthStatus :citrus-orchard-operations/lastHarvestYield :citrus-orchard-operations/isProductive :citrus-orchard-operations/blockId])
+    (:invariant "A CitrusTree marked as non-productive (isProductive = false) must not be linked to any active harvest FieldOperation; the governor blocks ha")
+    (:meaning "governor"))
+
+  (class :citrus-orchard-operations/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:citrus-orchard-operations/DomainGovernedArtifact])
+    (:primary-key :citrus-orchard-operations/entryId)
+    (:required [:citrus-orchard-operations/entryId :citrus-orchard-operations/eventType :citrus-orchard-operations/actorId :citrus-orchard-operations/occurredAt :citrus-orchard-operations/payloadHash :citrus-orchard-operations/decisionId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record capturing a state transition or decision event in the orchard operations system for full transparency."))
+
+  (relation :citrus-orchard-operations/blockContainsTree
+    (:from :citrus-orchard-operations/OrchardBlock)
+    (:to :citrus-orchard-operations/CitrusTree)
+    (:foreign-key :citrus-orchard-operations/blockId))
+
+  (relation :citrus-orchard-operations/blockScheduledForOperation
+    (:from :citrus-orchard-operations/OrchardBlock)
+    (:to :citrus-orchard-operations/FieldOperation)
+    (:foreign-key :citrus-orchard-operations/blockId))
+
+  (relation :citrus-orchard-operations/operationGovernedByDecision
+    (:from :citrus-orchard-operations/FieldOperation)
+    (:to :citrus-orchard-operations/GovernorDecision)
+    (:foreign-key :citrus-orchard-operations/operationId))
+
+  (relation :citrus-orchard-operations/operationRequiresProcurement
+    (:from :citrus-orchard-operations/FieldOperation)
+    (:to :citrus-orchard-operations/SupplyProcurement)
+    (:foreign-key :citrus-orchard-operations/operationId))
+
+  (relation :citrus-orchard-operations/decisionRecordedInLedger
+    (:from :citrus-orchard-operations/GovernorDecision)
+    (:to :citrus-orchard-operations/AuditLedgerEntry)
+    (:foreign-key :citrus-orchard-operations/decisionId))
+
+  (action :citrus-orchard-operations/register-orchard-block
+    (:target :citrus-orchard-operations/OrchardBlock)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new orchard block record with area, tree count, and soil classification for a citrus growing operation."))
+
+  (action :citrus-orchard-operations/schedule-field-operation
+    (:target :citrus-orchard-operations/FieldOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedule a new field operation (pruning, spraying, irrigation, or harvest) on a specific orchard block with cost estimate."))
+
+  (action :citrus-orchard-operations/submit-governor-decision
+    (:target :citrus-orchard-operations/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a governor decision (commit, escalate, or hold) for a pending field operation with rationale and confidence score."))
+
+  (action :citrus-orchard-operations/approve-supply-procurement
+    (:target :citrus-orchard-operations/SupplyProcurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve or reject a supply procurement record after governor review, updating the approval status."))
+
+  (action :citrus-orchard-operations/update-tree-health-status
+    (:target :citrus-orchard-operations/CitrusTree)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the health status of an individual citrus tree following field inspection or treatment."))
+
+  (action :citrus-orchard-operations/append-audit-ledger-entry
+    (:target :citrus-orchard-operations/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit entry to the ledger recording a state transition or decision event."))
+
+)
