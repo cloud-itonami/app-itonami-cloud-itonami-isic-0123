@@ -1,23 +1,16 @@
-export {
-  appendAuditLedgerEntry,
-  approveSupplyProcurement,
-  registerOrchardBlock,
-  scheduleFieldOperation,
-  submitGovernorDecision,
-  updateTreeHealthStatus,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  CitrusTree,
-  FieldOperation,
-  GovernorDecision,
-  OrchardBlock,
-  SupplyProcurement,
+  RepositoryAnchor,
+  Isic0123ConceptNode,
+  Isic0123CrosswalkEdge,
+  Isic0123Receipt,
+  Isic0123SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
