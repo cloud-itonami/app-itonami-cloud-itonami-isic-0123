@@ -8,13 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace updateTreeHealthStatus {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    blockId: {
-      displayName: 'BlockId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -41,34 +59,34 @@ export namespace updateTreeHealthStatus {
       nullable: false;
       type: 'string';
     };
-    healthStatus: {
-      displayName: 'HealthStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isProductive: {
-      displayName: 'IsProductive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastHarvestYield: {
-      displayName: 'LastHarvestYield';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    plantingYear: {
-      displayName: 'PlantingYear';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    treeId: {
-      displayName: 'TreeId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -83,19 +101,19 @@ export namespace updateTreeHealthStatus {
       nullable: false;
       type: 'string';
     };
-    variety: {
-      displayName: 'Variety';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Update the health status of an individual citrus tree following field inspection or treatment.
+   * Deterministically register a ISIC-0123 concept node from the official codebook.
    */
   export interface Params {
-    readonly blockId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,89 +123,89 @@ export namespace updateTreeHealthStatus {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly healthStatus: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly isProductive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastHarvestYield?: ActionParam.PrimitiveType<'double'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly plantingYear: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly treeId: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly variety: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Update the health status of an individual citrus tree following field inspection or treatment.
+     * Deterministically register a ISIC-0123 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: updateTreeHealthStatus.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<updateTreeHealthStatus.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Update the health status of an individual citrus tree following field inspection or treatment.
+ * Deterministically register a ISIC-0123 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [blockId]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} healthStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isProductive]
- * @param {ActionParam.PrimitiveType<"double">} [lastHarvestYield]
- * @param {ActionParam.PrimitiveType<"integer">} plantingYear
- * @param {ActionParam.PrimitiveType<"string">} treeId
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} variety
  */
-export interface updateTreeHealthStatus extends ActionDefinition<updateTreeHealthStatus.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'updateTreeHealthStatus';
-    description: 'Update the health status of an individual citrus tree following field inspection or treatment.';
-    displayName: 'Update Tree Health Status';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-0123 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      CitrusTree: {
+      Isic0123ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: updateTreeHealthStatus.ParamsDefinition;
-    rid: 'ri.action.update-tree-health-status';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'update-tree-health-status';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: updateTreeHealthStatus.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'updateTreeHealthStatus';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'update-tree-health-status';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const updateTreeHealthStatus: updateTreeHealthStatus = {
-  apiName: 'updateTreeHealthStatus',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'update-tree-health-status',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

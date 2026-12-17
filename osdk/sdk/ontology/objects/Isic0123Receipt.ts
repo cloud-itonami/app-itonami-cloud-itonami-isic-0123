@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CitrusTree } from './CitrusTree.js';
-import type { FieldOperation } from './FieldOperation.js';
+import type { Isic0123SchemeEntry } from './Isic0123SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,45 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OrchardBlock {
+export namespace Isic0123Receipt {
   export type PropertyKeys =
-    | 'areaHectares'
-    | 'blockId'
-    | 'blockName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastSurveyedAt'
-    | 'soilType'
-    | 'treeCount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly operations: FieldOperation.ObjectSet;
-    readonly trees: CitrusTree.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0123SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AreaHectares'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly areaHectares: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BlockId'
-     */
-    readonly blockId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'BlockName'
-     */
-    readonly blockName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +70,39 @@ export namespace OrchardBlock {
     /**
      *   property status: active
      *
-     *   display name: 'LastSurveyedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastSurveyedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SoilType'
+     *   display name: 'ReceiptId'
      */
-    readonly soilType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TreeCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly treeCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace OrchardBlock {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OrchardBlock, OrchardBlock.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0123Receipt, Isic0123Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OrchardBlock.Props = keyof OrchardBlock.Props,
-  > = $Osdk.Instance<OrchardBlock, OPTIONS, K>;
+    K extends keyof Isic0123Receipt.Props = keyof Isic0123Receipt.Props,
+  > = $Osdk.Instance<Isic0123Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OrchardBlock.Props = keyof OrchardBlock.Props,
+    K extends keyof Isic0123Receipt.Props = keyof Isic0123Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OrchardBlock extends $ObjectTypeDefinition {
+export interface Isic0123Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OrchardBlock';
-  primaryKeyApiName: 'blockId';
+  apiName: 'Isic0123Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OrchardBlock.ObjectSet;
-    props: OrchardBlock.Props;
-    linksType: OrchardBlock.Links;
-    strictProps: OrchardBlock.StrictProps;
-    requiredProps: 'blockId';
-    apiName: 'OrchardBlock';
-    description: 'A physical block or section of a citrus orchard containing registered trees, used as the spatial unit for field operations and yield tracking.';
-    displayName: 'Orchard Block';
+    objectSet: Isic0123Receipt.ObjectSet;
+    props: Isic0123Receipt.Props;
+    linksType: Isic0123Receipt.Links;
+    strictProps: Isic0123Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0123Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0123.';
+    displayName: 'ISIC-0123 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,37 +160,24 @@ export interface OrchardBlock extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operations: $ObjectMetadata.Link<FieldOperation, true>;
-      trees: $ObjectMetadata.Link<CitrusTree, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic0123SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'blockId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AreaHectares'
+       *   display name: 'CanonicalTargetId'
        */
-      areaHectares: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BlockId'
-       */
-      blockId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BlockName'
-       */
-      blockName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +205,39 @@ export interface OrchardBlock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastSurveyedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastSurveyedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SoilType'
+       *   display name: 'ReceiptId'
        */
-      soilType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TreeCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      treeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface OrchardBlock extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.OrchardBlock';
+    rid: 'ri.Isic0123Receipt';
     status: 'ACTIVE';
-    titleProperty: 'blockId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OrchardBlock = {
+export const Isic0123Receipt = {
   type: 'object',
-  apiName: 'OrchardBlock',
+  apiName: 'Isic0123Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'blockId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OrchardBlock',
+    rid: 'ri.Isic0123Receipt',
   },
-} satisfies OrchardBlock & { internalDoNotUseMetadata: { rid: string } } as OrchardBlock;
+} satisfies Isic0123Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0123Receipt;
